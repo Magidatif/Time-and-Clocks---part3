@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هنتعلم الساعة 🕒 Learn the Clock</title>
+  <meta name="description" content="برنامج ويب تفاعلي وممتع لتعليم قراءة الساعة بالعامية المصرية واللغة الإنجليزية للأعمار من 12 إلى 60 سنة.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Background Clouds -->
+  <div class="floating-bg">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <div class="app-container">
+    
+    <!-- App Header (Visible when lesson/playground screens are active) -->
+    <header class="app-header">
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <button id="home-btn" class="home-btn" title="شاشة البداية / Home">🏠</button>
+        <div class="header-title-container">
+          <h1 class="header-title-ar" id="header-main-title">هنتعلم الساعة 🕒</h1>
+          <span class="header-title-en">Let's Learn the Clock</span>
+        </div>
+      </div>
+      
+      <!-- Screen Switcher Tabs -->
+      <nav class="mode-tabs">
+        <button id="tab-lesson" class="tab-btn active">
+          <span>الدرس 📚</span>
+          <span class="en">Lesson</span>
+        </button>
+        <button id="tab-playground" class="tab-btn">
+          <span>الملعب التفاعلي 🎮</span>
+          <span class="en">Playground</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- 1. START SCREEN -->
+    <main id="start-screen" class="screen active">
+      <div class="welcome-character">⏰</div>
+      <h2 class="welcome-title-ar">أهلاً وسهلاً بيك!</h2>
+      <p class="welcome-title-en">Welcome! Let's Learn the Clock</p>
+      
+      <button id="start-btn" class="play-btn">
+        <span class="icon">🚀</span>
+        <div style="display: flex; flex-direction: column; align-items: flex-start;">
+          <span>ابدأ الدرس</span>
+          <span class="en" style="font-size: 0.9rem; font-weight: normal;">Start Lesson</span>
+        </div>
+      </button>
+    </main>
+
+    <!-- 2. LESSON SCREEN -->
+    <main id="lesson-screen" class="screen">
+      <div class="lesson-layout">
+        
+        <!-- Left: Lesson Text Content -->
+        <div class="lesson-content">
+          <h2 id="lesson-title-ar" class="welcome-title-ar" style="font-size: 2rem; text-align: right; margin-bottom: 0;"></h2>
+          <p id="lesson-title-en" class="welcome-title-en" style="font-size: 1.1rem; text-align: right; margin-bottom: 10px;"></p>
+          
+          <div class="bilingual-box blue">
+            <p id="lesson-text-ar" class="text-ar"></p>
+            <p id="lesson-text-en" class="text-en"></p>
+            
+            <button id="lesson-main-audio-btn" class="sound-btn" title="اسمع النطق بالعامية المصرية">
+              🔊
+            </button>
+          </div>
+
+          <!-- Dynamic slide controls (e.g. presets list) will inject here -->
+          <div id="lesson-extra-controls"></div>
+        </div>
+
+        <!-- Right: Animated Educational Clock -->
+        <div class="clock-wrapper">
+          <div class="clock-svg-container">
+            <svg id="lesson-clock" viewBox="0 0 400 400">
+              <!-- Outer Ring shadow -->
+              <circle cx="200" cy="205" r="180" fill="rgba(0,0,0,0.06)" />
+              <!-- Outer Ring -->
+              <circle cx="200" cy="200" r="180" class="clock-face-rim" />
+              <!-- Clock Face Inner background -->
+              <circle cx="200" cy="200" r="165" class="clock-face-inner" />
+              
+              <!-- Cute Smiling Face Characters in Center -->
+              <circle cx="170" cy="170" r="6" fill="#2b2d42" />
+              <circle cx="230" cy="170" r="6" fill="#2b2d42" />
+              <!-- Blush Cheeks -->
+              <circle cx="155" cy="180" r="8" fill="#ffccd5" />
+              <circle cx="245" cy="180" r="8" fill="#ffccd5" />
+              <!-- Smile Mouth -->
+              <path d="M 188 190 Q 200 202 212 190" stroke="#2b2d42" stroke-width="4" fill="none" stroke-linecap="round" />
+              
+              <!-- Clock Numbers -->
+              <text x="200" y="65" class="clock-number-label">12</text>
+              <text x="270" y="85" class="clock-number-label">1</text>
+              <text x="320" y="135" class="clock-number-label">2</text>
+              <text x="340" y="200" class="clock-number-label">3</text>
+              <text x="320" y="265" class="clock-number-label">4</text>
+              <text x="270" y="315" class="clock-number-label">5</text>
+              <text x="200" y="335" class="clock-number-label">6</text>
+              <text x="130" y="315" class="clock-number-label">7</text>
+              <text x="80" y="265" class="clock-number-label">8</text>
+              <text x="60" y="200" class="clock-number-label">9</text>
+              <text x="80" y="135" class="clock-number-label">10</text>
+              <text x="130" y="85" class="clock-number-label">11</text>
+
+              <!-- Clock Hands -->
+              <!-- Short Hour Hand (pink) -->
+              <line id="lesson-clock-hour-hand" x1="200" y1="200" x2="200" y2="115" stroke="var(--primary)" stroke-width="12" class="clock-hand" />
+              <!-- Long Minute Hand (blue) -->
+              <line id="lesson-clock-minute-hand" x1="200" y1="200" x2="200" y2="80" stroke="var(--sky-blue)" stroke-width="8" class="clock-hand" />
+              <!-- Thin Second Hand (red) -->
+              <line id="lesson-clock-second-hand" x1="200" y1="200" x2="200" y2="60" stroke="#ff4757" stroke-width="3" class="clock-hand" />
+              <!-- Center Pivot Cap -->
+              <circle cx="200" cy="200" r="14" fill="#2b2d42" />
+              <circle cx="200" cy="200" r="6" fill="#ffffff" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation buttons at bottom -->
+      <footer class="navigation-bar">
+        <button id="prev-btn" class="nav-btn">
+          <span>السابق</span>
+          <span class="en" style="font-size:0.8rem; font-weight:normal; display:block;">Back</span>
+        </button>
+        
+        <!-- Interactive Progress Dots -->
+        <div id="progress-dots" class="progress-container"></div>
+        
+        <button id="next-btn" class="nav-btn primary">
+          <span>التالي</span>
+          <span class="en" style="font-size:0.8rem; font-weight:normal; display:block;">Next</span>
+        </button>
+      </footer>
+    </main>
+
+    <!-- 3. PLAYGROUND SCREEN -->
+    <main id="playground-screen" class="screen">
+      <div class="playground-layout">
+        
+        <!-- Left: Interactive Clock Sandbox -->
+        <div class="clock-wrapper">
+          <div class="clock-svg-container">
+            <svg id="interactive-clock" viewBox="0 0 400 400">
+              <!-- Outer Ring shadow -->
+              <circle cx="200" cy="205" r="180" fill="rgba(0,0,0,0.06)" />
+              <!-- Outer Ring -->
+              <circle cx="200" cy="200" r="180" class="clock-face-rim" />
+              <!-- Clock Face Inner background -->
+              <circle cx="200" cy="200" r="165" class="clock-face-inner" />
+              
+              <!-- Cute Smiling Face Characters in Center -->
+              <circle cx="170" cy="170" r="6" fill="#2b2d42" />
+              <circle cx="230" cy="170" r="6" fill="#2b2d42" />
+              <!-- Blush Cheeks -->
+              <circle cx="155" cy="180" r="8" fill="#ffccd5" />
+              <circle cx="245" cy="180" r="8" fill="#ffccd5" />
+              <!-- Smile Mouth -->
+              <path d="M 188 190 Q 200 202 212 190" stroke="#2b2d42" stroke-width="4" fill="none" stroke-linecap="round" />
+              
+              <!-- Clock Numbers -->
+              <text x="200" y="65" class="clock-number-label">12</text>
+              <text x="270" y="85" class="clock-number-label">1</text>
+              <text x="320" y="135" class="clock-number-label">2</text>
+              <text x="340" y="200" class="clock-number-label">3</text>
+              <text x="320" y="265" class="clock-number-label">4</text>
+              <text x="270" y="315" class="clock-number-label">5</text>
+              <text x="200" y="335" class="clock-number-label">6</text>
+              <text x="130" y="315" class="clock-number-label">7</text>
+              <text x="80" y="265" class="clock-number-label">8</text>
+              <text x="60" y="200" class="clock-number-label">9</text>
+              <text x="80" y="135" class="clock-number-label">10</text>
+              <text x="130" y="85" class="clock-number-label">11</text>
+
+              <!-- Clock Hands -->
+              <!-- Short Hour Hand (pink) -->
+              <g id="playground-clock-hour-hand" class="clock-hand">
+                <line x1="200" y1="200" x2="200" y2="115" stroke="var(--primary)" stroke-width="14" stroke-linecap="round" />
+                <!-- Draggable handle knob (pink circle at tip) -->
+                <circle id="playground-hour-grab" cx="200" cy="115" r="16" fill="var(--primary)" stroke="var(--text-dark)" stroke-width="3" class="hand-grab-target" />
+              </g>
+              
+              <!-- Long Minute Hand (blue) - Now draggable for half hours -->
+              <g id="playground-clock-minute-hand" class="clock-hand">
+                <line x1="200" y1="200" x2="200" y2="75" stroke="var(--sky-blue)" stroke-width="9" stroke-linecap="round" />
+                <!-- Draggable handle knob (sky-blue circle at tip) -->
+                <circle id="playground-minute-grab" cx="200" cy="75" r="16" fill="var(--sky-blue)" stroke="var(--text-dark)" stroke-width="3" class="hand-grab-target" />
+              </g>
+              
+              <!-- Thin Second Hand (red) -->
+              <g id="playground-clock-second-hand" class="clock-hand">
+                <line x1="200" y1="200" x2="200" y2="60" stroke="#ff4757" stroke-width="3" stroke-linecap="round" />
+              </g>
+
+              <!-- Center Pivot Cap -->
+              <circle cx="200" cy="200" r="14" fill="#2b2d42" />
+              <circle cx="200" cy="200" r="6" fill="#ffffff" />
+            </svg>
+          </div>
+          <span class="drag-hint">👇 اسحب عقارب الساعة بالماوس أو بصباعك! / Drag hands to set time!</span>
+        </div>
+
+        <!-- Right: Control Panel, Spoken Output -->
+        <div class="playground-controls">
+          
+          <div class="time-display-box">
+            <span class="digital-time" id="playground-digital">10:00</span>
+            <div style="display:flex; flex-direction:column; gap:5px; margin: 10px 0;">
+              <span id="playground-sp-ar" class="spoken-text-ar">الساعة عشرة</span>
+              <span id="playground-sp-en" class="spoken-text-en">Ten o'clock</span>
+            </div>
+            
+            <button id="playground-speak-btn" class="speak-now-btn">
+              <span>اسمع النطق 🔊</span>
+              <span class="en" style="font-size:0.8rem; font-weight:normal;">Hear Pronunciation</span>
+            </button>
+          </div>
+
+          <!-- Drag hint for hour hand -->
+          <div style="text-align:center; padding: 15px; background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 15px;">
+            <p style="font-weight:700; font-size: 1.1rem; color: var(--purple);">اسحب عقرب الساعات (الوردي) لتتعلم الساعات المختلفة! ⏰</p>
+            <p class="en" style="font-size:0.85rem; color:#64748b; margin-top:4px;">Drag the pink hour hand to learn different hours!</p>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Footer Info / Credits -->
+  <footer class="app-footer">
+    <span>صُنع بحب للتعليم التفاعلي ❤️</span>
+    <span>|</span>
+    <span class="en">Created for Interactive Clock Learning</span>
+  </footer>
+
+  <script src="app.js?v=4"></script>
+</body>
+</html>
